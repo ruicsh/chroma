@@ -1,4 +1,4 @@
-"""Consistency checks across the project harness (pyproject, Makefile, CI)."""
+"""Consistency checks across the project harness (pyproject, justfile, CI)."""
 
 import pathlib
 import re
@@ -25,7 +25,7 @@ class TestInfra(unittest.TestCase):
             f'"{floor}"', ci, f"CI matrix does not cover requires-python {floor}"
         )
 
-    def test_ci_runs_same_gates_as_make_check(self):
+    def test_ci_runs_same_gates_as_just_check(self):
         ci = _read(".github/workflows/ci.yml")
         for step in (
             "ruff check chroma/",
@@ -36,14 +36,14 @@ class TestInfra(unittest.TestCase):
         ):
             self.assertIn(step, ci, f"CI is missing gate: {step}")
 
-    def test_make_check_target_covers_all_gates(self):
-        makefile = _read("Makefile")
-        match = re.search(r"^check:(.*)$", makefile, re.MULTILINE)
-        self.assertIsNotNone(match, "check target not found in Makefile")
+    def test_just_check_recipe_covers_all_gates(self):
+        justfile = _read("justfile")
+        match = re.search(r"^check:(.*)$", justfile, re.MULTILINE)
+        self.assertIsNotNone(match, "check recipe not found in justfile")
         assert match is not None
         prerequisites = match.group(1)
         for gate in ("lint", "format", "typecheck", "test", "contrast"):
-            self.assertIn(gate, prerequisites, f"check target is missing gate: {gate}")
+            self.assertIn(gate, prerequisites, f"check recipe is missing gate: {gate}")
 
     def test_hatch_version_source_matches_package(self):
         pyproject = _read("pyproject.toml")

@@ -127,7 +127,7 @@ export type ChromaTheme = typeof chromaTheme;
 
 ## Samples
 
-Committed sample artifacts, generated from the `6366f1` brand hue anchor. Regenerate them all with `make samples`.
+Committed sample artifacts, generated from the `6366f1` brand hue anchor. Regenerate them all with `just samples`.
 
 ### Taxonomy samples
 
